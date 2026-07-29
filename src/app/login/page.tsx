@@ -41,7 +41,9 @@ export default function LoginPage() {
           <CardDescription>이메일과 비밀번호로 로그인하세요</CardDescription>
         </CardHeader>
 
-        <form onSubmit={handleSubmit}>
+        {/* form이 CardContent와 CardFooter를 감싸므로 Card의 gap이 적용되지 않는다.
+            동일한 간격을 유지하기 위해 form에 직접 지정한다. */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <CardContent className="space-y-4">
             {/* 이메일 입력 */}
             <div className="space-y-2">
