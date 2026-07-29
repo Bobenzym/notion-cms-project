@@ -90,14 +90,14 @@ export const TECH_STACK: TechStackItem[] = [
 // 푸터 링크
 export const FOOTER_LINKS: Record<string, NavLink[]> = {
   제품: [
-    { label: "기능", href: "#features" },
-    { label: "가격", href: "#pricing" },
-    { label: "문서", href: "/docs" },
+    // 푸터는 모든 페이지에 렌더링되므로 홈 앵커는 절대 경로로 지정한다
+    { label: "기능", href: "/#features" },
+    { label: "컴포넌트", href: "/components" },
+    { label: "예제", href: "/examples" },
   ],
   리소스: [
-    { label: "블로그", href: "/blog" },
-    { label: "가이드", href: "/guides" },
-    { label: "FAQ", href: "/faq" },
+    { label: "문서", href: "/docs" },
+    { label: "로그인 데모", href: "/login" },
   ],
   커뮤니티: [{ label: "GitHub", href: GITHUB_URL, external: true }],
 };
