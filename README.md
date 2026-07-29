@@ -14,39 +14,187 @@ Next.js 16 App Router 기반 스타터킷 · shadcn/ui + Tailwind CSS v4 + 다�
 
 **저장소**: https://github.com/Bobenzym/notion-cms-project
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 소개
 
-## Getting Started
+Next.js 16 App Router를 기반으로 UI 컴포넌트, 커스텀 훅, 공통 타입, 다크모드까지 미리 구성해 둔 스타터킷입니다. 새 프로젝트를 시작할 때마다 반복되는 초기 세팅을 건너뛰고 바로 기능 개발에 착수하는 것을 목표로 합니다.
 
-First, run the development server:
+애플리케이션 내부에서 사용하는 표시 이름은 `NextKit`이며 `src/lib/constants.ts`의 `APP_NAME`에서 관리합니다.
+
+## 기술 스택
+
+| 구분 | 사용 기술 |
+| --- | --- |
+| 프레임워크 | Next.js 16.1.6 (App Router) |
+| UI 라이브러리 | React 19.2.3 |
+| 언어 | TypeScript 5 |
+| 스타일링 | Tailwind CSS v4 (PostCSS 플러그인 방식) |
+| 컴포넌트 | shadcn/ui + Radix UI |
+| 테마 | next-themes |
+| 스타일 변형 관리 | CVA (Class Variance Authority) |
+| 아이콘 | Lucide React |
+| 토스트 | Sonner |
+
+## 시작하기
+
+### 요구 사항
+
+- Node.js 20.9 이상 (Next.js 16 요구 사항)
+- npm
+
+### 설치 및 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+개발 서버 실행 후 [http://localhost:3000](http://localhost:3000)에서 확인할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 사용 가능한 명령어
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 명령어 | 설명 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm start` | 빌드된 앱 실행 |
+| `npm run lint` | ESLint 코드 검사 |
 
-## Learn More
+## 프로젝트 구조
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx          # 루트 레이아웃 (ThemeProvider, Header, Footer)
+│   ├── globals.css         # OKLch 기반 테마 CSS 변수
+│   ├── page.tsx            # 홈
+│   ├── components/         # /components
+│   ├── docs/               # /docs
+│   ├── examples/           # /examples
+│   └── login/              # /login
+├── components/
+│   ├── ui/                 # shadcn/ui 컴포넌트 13종
+│   ├── layout/             # header.tsx, footer.tsx
+│   ├── theme-toggle.tsx    # 다크모드 토글
+│   └── index.ts            # 배럴 익스포트
+├── hooks/
+│   └── index.ts            # 커스텀 훅 6종
+└── lib/
+    ├── constants.ts        # 앱 전역 상수
+    ├── types.ts            # 공통 타입 정의
+    └── utils.ts            # cn() 유틸리티
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 페이지
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| 경로 | 설명 |
+| --- | --- |
+| `/` | 홈 — 히어로, 주요 기능, 기술 스택 소개 |
+| `/components` | 제공 컴포넌트 목록과 사용 예시 |
+| `/docs` | 프로젝트 문서 |
+| `/examples` | 활용 예제 모음 |
+| `/login` | 로그인 화면 (UI 데모, 실제 인증 미연동) |
 
-## Deploy on Vercel
+`/login`은 화면 구현만 되어 있고 제출 시 2초 후 완료 처리하는 데모 동작입니다. 실제 인증 로직은 `src/app/login/page.tsx`의 `handleSubmit`에 연결하면 됩니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 컴포넌트
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/components/ui/`에 shadcn/ui 컴포넌트 13종이 포함되어 있습니다.
+
+`badge` · `button` · `card` · `dialog` · `dropdown-menu` · `input` · `label` · `separator` · `sheet` · `skeleton` · `sonner` · `textarea` · `tooltip`
+
+레이아웃 컴포넌트(`Header`, `Footer`)와 `ThemeToggle`을 포함해 모두 배럴 파일에서 한 번에 가져올 수 있습니다.
+
+```tsx
+import { Button, Card, Header, ThemeToggle } from "@/components";
+```
+
+### 컴포넌트 추가
+
+```bash
+npx shadcn add [component-name]
+```
+
+## 커스텀 훅
+
+`src/hooks/index.ts`에서 제공하는 훅입니다. SSR 환경에서 안전하게 동작하도록 작성되어 있습니다.
+
+| 훅 | 설명 |
+| --- | --- |
+| `useIsMounted()` | 클라이언트 마운트 여부 반환 — 하이드레이션 불일치 방지 |
+| `useLocalStorage(key, initialValue)` | localStorage 연동 상태 관리 (SSR 안전) |
+| `useDebounce(value, delay)` | 값 디바운싱 (기본 500ms) |
+| `useMediaQuery(query)` | 미디어 쿼리 매칭 결과 반환 (SSR 안전) |
+| `useToggle(initialValue)` | boolean 상태 토글 — `{ value, toggle, set }` |
+| `useCopyToClipboard(timeout)` | 클립보드 복사 — `{ copied, copy }` (기본 2000ms) |
+
+`useIsMounted`와 `useMediaQuery`는 `useSyncExternalStore`를 사용해 서버 스냅샷과 클라이언트 스냅샷을 분리합니다.
+
+## 공통 타입
+
+`src/lib/types.ts`에서 제네릭 API 타입과 도메인 타입을 제공합니다.
+
+```ts
+import type { ApiResponse, PaginatedResponse, AsyncState } from "@/lib/types";
+```
+
+- **API**: `ApiResponse<T>`, `PaginatedResponse<T>`, `PaginationInfo`
+- **사용자**: `User`, `UserRole`
+- **UI**: `NavLink`, `Feature`, `TechStackItem`
+- **상태**: `FormState<T>`, `AsyncState<T>`
+
+## 개발 규칙
+
+**클라이언트 컴포넌트** — 인터랙티브 컴포넌트에는 반드시 `"use client"` 지시문을 사용하고, SSR 안전이 필요한 경우 `useIsMounted()`를 활용합니다.
+
+**스타일링** — 클래스명을 조합할 때는 항상 `cn()` 유틸리티(`src/lib/utils.ts`)를 사용합니다. 컴포넌트 변형은 CVA로 정의합니다.
+
+```tsx
+import { cn } from "@/lib/utils";
+
+<div className={cn("rounded-md p-4", isActive && "bg-accent")} />
+```
+
+**상수 중앙화** — 네비게이션 링크, 앱 이름, 기능 목록 등 전역 값은 모두 `src/lib/constants.ts`에서 관리합니다.
+
+**경로 별칭** — `@/*` → `src/*` (tsconfig.json에 설정)
+
+## 테마
+
+`src/app/globals.css`에서 OKLch 색상 공간 기반 CSS 변수로 라이트/다크 테마를 정의합니다. `ThemeProvider`는 루트 레이아웃에서 `next-themes`로 감싸져 있으며 클래스 기반 다크 모드를 사용합니다.
+
+## Claude Code 개발 환경
+
+이 저장소에는 [Claude Code](https://claude.com/claude-code) 설정이 포함되어 있습니다.
+
+**서브에이전트** (`.claude/agents/`)
+
+| 에이전트 | 역할 |
+| --- | --- |
+| `auto-test-runner` | 변경 감지 후 관련 테스트 실행 및 실패 분석 |
+| `code-reviewer` | 구현 완료 코드에 대한 리뷰 |
+| `deploy-helper` | Vercel/PM2/AWS 배포, 헬스체크, 롤백 |
+
+**커스텀 커맨드** (`.claude/commands/`)
+
+`/add-component` · `/new-component` · `/new-page` · `/git:commit`
+
+**MCP 서버** (`.mcp.json`)
+
+`playwright` · `context7` · `sequential-thinking` · `shadcn`
+
+프로젝트 아키텍처 가이드는 [CLAUDE.md](CLAUDE.md), App Router 참고 문서는 [docs/nextjs-app-router.md](docs/nextjs-app-router.md)에 있습니다.
+
+## 테스트
+
+테스트 프레임워크는 아직 설치되어 있지 않습니다. 자동화 테스트용으로 Playwright MCP 서버가 `.mcp.json`에 설정되어 있습니다.
+
+## 배포
+
+[Vercel](https://vercel.com/new)에 배포하는 것이 가장 간단합니다. 자세한 내용은 [Next.js 배포 문서](https://nextjs.org/docs/app/building-your-application/deploying)를 참고하세요.
+
+## 참고 자료
+
+- [Next.js 문서](https://nextjs.org/docs)
+- [shadcn/ui 문서](https://ui.shadcn.com)
+- [Tailwind CSS 문서](https://tailwindcss.com/docs)
+- [Radix UI 문서](https://www.radix-ui.com)
