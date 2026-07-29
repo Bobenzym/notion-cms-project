@@ -50,6 +50,19 @@ npm run dev
 
 개발 서버 실행 후 [http://localhost:3000](http://localhost:3000)에서 확인할 수 있습니다.
 
+### 환경 변수
+
+| 변수 | 필수 | 설명 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 선택 | 배포 사이트의 절대 주소. 미설정 시 `http://localhost:3000`을 사용합니다. |
+
+`APP_URL`(`src/lib/constants.ts`)이 이 값을 읽어 `metadataBase`와 OpenGraph URL 생성에 사용하므로, 프로덕션 배포 시에는 반드시 설정해야 메타데이터가 올바른 절대 주소로 생성됩니다.
+
+```bash
+# .env.local
+NEXT_PUBLIC_SITE_URL=https://example.com
+```
+
 ### 사용 가능한 명령어
 
 | 명령어 | 설명 |
