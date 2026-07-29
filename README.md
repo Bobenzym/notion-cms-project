@@ -1,3 +1,19 @@
+# notion-cms-project
+
+Next.js 16 App Router 기반 스타터킷 · shadcn/ui + Tailwind CSS v4 + 다크모드 지원
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.1.6-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-latest-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com)
+
+[![Repository](https://img.shields.io/badge/GitHub-notion--cms--project-181717?logo=github&logoColor=white)](https://github.com/Bobenzym/notion-cms-project)
+[![Last commit](https://img.shields.io/github/last-commit/Bobenzym/notion-cms-project?logo=github)](https://github.com/Bobenzym/notion-cms-project/commits/main)
+[![Top language](https://img.shields.io/github/languages/top/Bobenzym/notion-cms-project?logo=github)](https://github.com/Bobenzym/notion-cms-project)
+
+**저장소**: https://github.com/Bobenzym/notion-cms-project
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
