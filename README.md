@@ -20,6 +20,21 @@ Next.js 16 App Router를 기반으로 UI 컴포넌트, 커스텀 훅, 공통 타
 
 애플리케이션 내부에서 사용하는 표시 이름은 `NextKit`이며 `src/lib/constants.ts`의 `APP_NAME`에서 관리합니다.
 
+## 스크린샷
+
+로그인 페이지(`/login`)의 데스크톱·모바일 반응형 레이아웃입니다. 데스크톱에서는 인라인 내비게이션, 모바일에서는 햄버거 메뉴로 헤더가 전환됩니다.
+
+<table>
+  <tr>
+    <td align="center"><strong>데스크톱</strong> (1280x800)</td>
+    <td align="center"><strong>모바일</strong> (375x667)</td>
+  </tr>
+  <tr>
+    <td><img src="login-desktop.png" alt="로그인 페이지 데스크톱 화면" width="600"></td>
+    <td><img src="login-mobile.png" alt="로그인 페이지 모바일 화면" width="220"></td>
+  </tr>
+</table>
+
 ## 기술 스택
 
 | 구분 | 사용 기술 |
