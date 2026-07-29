@@ -1,12 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Separator } from "@/components/ui/separator"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
@@ -60,15 +58,7 @@ export default function LoginPage() {
 
             {/* 비밀번호 입력 */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">비밀번호</Label>
-                <Link
-                  href="/forgot-password"
-                  className="text-sm text-muted-foreground hover:underline"
-                >
-                  비밀번호를 잊으셨나요?
-                </Link>
-              </div>
+              <Label htmlFor="password">비밀번호</Label>
               <Input
                 id="password"
                 type="password"
@@ -80,24 +70,10 @@ export default function LoginPage() {
             </div>
           </CardContent>
 
-          <CardFooter className="flex flex-col space-y-4">
+          <CardFooter>
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? "로그인 중..." : "로그인하기"}
             </Button>
-
-            <div className="relative">
-              <Separator />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-2 text-xs text-muted-foreground">
-                또는
-              </span>
-            </div>
-
-            <p className="text-center text-sm text-muted-foreground">
-              계정이 없으신가요?{" "}
-              <Link href="/signup" className="font-medium text-primary hover:underline">
-                회원가입
-              </Link>
-            </p>
           </CardFooter>
         </form>
       </Card>
