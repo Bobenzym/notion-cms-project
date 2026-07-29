@@ -22,7 +22,30 @@ Next.js 16 App Router를 기반으로 UI 컴포넌트, 커스텀 훅, 공통 타
 
 ## 스크린샷
 
-로그인 페이지(`/login`)의 데스크톱·모바일 반응형 레이아웃입니다. 데스크톱에서는 인라인 내비게이션, 모바일에서는 햄버거 메뉴로 헤더가 전환됩니다.
+1280x800 데스크톱 뷰포트에서 촬영한 각 페이지 상단 화면입니다.
+
+<table>
+  <tr>
+    <td align="center"><strong>홈</strong> <code>/</code></td>
+    <td align="center"><strong>컴포넌트</strong> <code>/components</code></td>
+  </tr>
+  <tr>
+    <td><img src="home-desktop.png" alt="홈페이지 화면" width="420"></td>
+    <td><img src="components-desktop.png" alt="컴포넌트 페이지 화면" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>문서</strong> <code>/docs</code></td>
+    <td align="center"><strong>예제</strong> <code>/examples</code></td>
+  </tr>
+  <tr>
+    <td><img src="docs-desktop.png" alt="문서 페이지 화면" width="420"></td>
+    <td><img src="examples-desktop.png" alt="예제 페이지 화면" width="420"></td>
+  </tr>
+</table>
+
+### 반응형 레이아웃
+
+로그인 페이지(`/login`)는 데스크톱에서 인라인 내비게이션, 모바일에서 햄버거 메뉴로 헤더가 전환됩니다.
 
 <table>
   <tr>
