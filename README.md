@@ -1,6 +1,6 @@
 # notion-cms-project
 
-Next.js 16 App Router 기반 스타터킷 · shadcn/ui + Tailwind CSS v4 + 다크모드 지원
+Notion을 CMS로 활용하는 개인 개발 블로그 · Next.js 16 App Router + shadcn/ui + Tailwind CSS v4
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.1.6-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react&logoColor=black)](https://react.dev)
@@ -16,9 +16,59 @@ Next.js 16 App Router 기반 스타터킷 · shadcn/ui + Tailwind CSS v4 + 다�
 
 ## 소개
 
-Next.js 16 App Router를 기반으로 UI 컴포넌트, 커스텀 훅, 공통 타입, 다크모드까지 미리 구성해 둔 스타터킷입니다. 새 프로젝트를 시작할 때마다 반복되는 초기 세팅을 건너뛰고 바로 기능 개발에 착수하는 것을 목표로 합니다.
+**Notion에서 글을 작성하고 상태를 `발행됨`으로 바꾸면, 코드 배포 없이 블로그에 반영되는** 개인 기술 블로그를 만드는 프로젝트입니다.
+
+Notion을 CMS로 쓰면 새로 익힐 에디터가 없고, 모바일에서도 글을 쓸 수 있으며, 초안 관리·이미지 업로드·버전 히스토리를 Notion이 대신 처리합니다. 직접 만들어야 하는 것은 읽기 전용 렌더링 레이어뿐입니다.
+
+현재 저장소는 **블로그 구현의 토대가 되는 Next.js 16 스타터킷 상태**입니다. UI 컴포넌트, 커스텀 훅, 공통 타입, 다크모드가 미리 구성되어 있고, 여기에 Notion 연동 레이어를 얹는 방식으로 진행합니다.
 
 애플리케이션 내부에서 사용하는 표시 이름은 `NextKit`이며 `src/lib/constants.ts`의 `APP_NAME`에서 관리합니다.
+
+## 프로젝트 방향
+
+요구사항은 [docs/PRD.md](docs/PRD.md)에 정리되어 있습니다. 아래는 요약입니다.
+
+### 진행 상태
+
+| 단계 | 상태 |
+| --- | --- |
+| 요구사항 정의 (PRD) | ✅ 완료 |
+| Notion API 패키지 설치 및 환경 설정 | ⬜ 예정 |
+| Notion 데이터베이스 생성 및 API 키 설정 | ⬜ 예정 |
+| 글 목록 페이지 구현 | ⬜ 예정 |
+| 글 상세 페이지 구현 | ⬜ 예정 |
+| 스타일링 및 최적화 | ⬜ 예정 |
+
+> 아래 "스크린샷"부터 이어지는 내용은 **현재 저장소에 실제로 구현되어 있는 스타터킷**에 대한 설명입니다. 블로그 기능은 아직 구현되지 않았습니다.
+
+### 계획된 기능
+
+| 구분 | 기능 |
+| --- | --- |
+| MVP | Notion API 연동, 글 목록(홈), 글 상세 페이지, 반응형 디자인, 기본 스타일링 |
+| 이후 | 카테고리별 필터링, 검색 |
+
+### 계획된 라우트
+
+| 경로 | 화면 | 범위 |
+| --- | --- | --- |
+| `/` | 최근 글 목록 (기존 스타터킷 랜딩 대체) | MVP |
+| `/blog/[slug]` | 글 상세 | MVP |
+| `/category/[category]` | 카테고리별 글 목록 | 이후 |
+
+### Notion 데이터베이스 스키마
+
+| 속성 | 타입 | 용도 |
+| --- | --- | --- |
+| `Title` | title | 글 제목 |
+| `Slug` | rich_text | 상세 페이지 URL 경로 |
+| `Category` | select | 단일 분류 |
+| `Tags` | multi_select | 세부 키워드 |
+| `Published` | date | 발행일 (목록 정렬 기준) |
+| `Status` | select | `초안` / `발행됨` |
+| (본문) | page content | 글 본문 |
+
+`Status = 발행됨`이고 `Slug`가 채워진 글만 사이트에 노출됩니다.
 
 ## 스크린샷
 
@@ -71,6 +121,8 @@ Next.js 16 App Router를 기반으로 UI 컴포넌트, 커스텀 훅, 공통 타
 | 스타일 변형 관리 | CVA (Class Variance Authority) |
 | 아이콘 | Lucide React |
 | 토스트 | Sonner |
+| CMS | Notion API (`@notionhq/client`) — *미설치, 구현 1단계에서 추가* |
+| 배포 | Vercel — *미연결* |
 
 ## 시작하기
 
@@ -100,6 +152,15 @@ npm run dev
 # .env.local
 NEXT_PUBLIC_SITE_URL=https://example.com
 ```
+
+Notion 연동 구현 시 아래 두 변수가 추가로 필요합니다. **아직 코드에서 사용하지 않습니다.**
+
+| 변수 | 설명 |
+| --- | --- |
+| `NOTION_TOKEN` | Notion 내부 통합 시크릿. 서버 전용 — `NEXT_PUBLIC_` 접두사를 붙이면 안 됩니다 |
+| `NOTION_DATABASE_ID` | 블로그 데이터베이스 ID |
+
+`.gitignore`에 `.env*`가 포함되어 있어 토큰이 커밋될 위험은 없습니다.
 
 ### 사용 가능한 명령어
 
@@ -233,7 +294,13 @@ import { cn } from "@/lib/utils";
 
 `playwright` · `context7` · `sequential-thinking` · `shadcn`
 
-프로젝트 아키텍처 가이드는 [CLAUDE.md](CLAUDE.md), App Router 참고 문서는 [docs/nextjs-app-router.md](docs/nextjs-app-router.md)에 있습니다.
+## 문서
+
+| 문서 | 내용 |
+| --- | --- |
+| [docs/PRD.md](docs/PRD.md) | 제품 요구사항 — 기능 정의, Notion 스키마, 아키텍처, 리스크 |
+| [docs/nextjs-app-router.md](docs/nextjs-app-router.md) | App Router 파일 컨벤션, async `params`, 서버 컴포넌트 데이터 페칭 |
+| [CLAUDE.md](CLAUDE.md) | 프로젝트 아키텍처 가이드 및 코딩 규칙 |
 
 ## 테스트
 
