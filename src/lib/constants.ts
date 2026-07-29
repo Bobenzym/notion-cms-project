@@ -14,7 +14,7 @@ import type { NavLink, Feature, TechStackItem } from "./types";
 export const APP_NAME = "NextKit";
 export const APP_DESCRIPTION = "현대적인 Next.js 웹 개발을 위한 완전한 스타터킷";
 export const APP_URL = "https://nextkit.dev";
-export const GITHUB_URL = "https://github.com/yourusername/nextkit";
+export const GITHUB_URL = "https://github.com/Bobenzym/notion-cms-project";
 
 // 네비게이션 링크
 export const NAV_LINKS: NavLink[] = [
