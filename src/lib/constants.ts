@@ -1,19 +1,12 @@
-import {
-  Code2,
-  Zap,
-  Palette,
-  Package,
-  ArrowRight,
-  Github,
-  Twitter,
-  Linkedin,
-} from "lucide-react";
+import { Code2, Zap, Palette, Package, ArrowRight, Github } from "lucide-react";
 import type { NavLink, Feature, TechStackItem } from "./types";
 
 // 앱 기본 정보
 export const APP_NAME = "NextKit";
 export const APP_DESCRIPTION = "현대적인 Next.js 웹 개발을 위한 완전한 스타터킷";
-export const APP_URL = "https://nextkit.dev";
+// 배포 주소는 NEXT_PUBLIC_SITE_URL 환경변수로 주입한다 (미설정 시 로컬 개발 주소)
+export const APP_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const GITHUB_URL = "https://github.com/Bobenzym/notion-cms-project";
 
 // 네비게이션 링크
@@ -106,11 +99,7 @@ export const FOOTER_LINKS: Record<string, NavLink[]> = {
     { label: "가이드", href: "/guides" },
     { label: "FAQ", href: "/faq" },
   ],
-  커뮤니티: [
-    { label: "GitHub", href: GITHUB_URL, external: true },
-    { label: "Twitter", href: "https://twitter.com", external: true },
-    { label: "Discord", href: "https://discord.gg", external: true },
-  ],
+  커뮤니티: [{ label: "GitHub", href: GITHUB_URL, external: true }],
 };
 
 // 소셜 링크
@@ -119,15 +108,5 @@ export const SOCIAL_LINKS = [
     label: "GitHub",
     href: GITHUB_URL,
     icon: Github,
-  },
-  {
-    label: "Twitter",
-    href: "https://twitter.com",
-    icon: Twitter,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    icon: Linkedin,
   },
 ];
